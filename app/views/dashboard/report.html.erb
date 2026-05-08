@@ -1,0 +1,32 @@
+<% flash.each do |type, message| %>
+  <div class="alert alert-<%= type %>">
+    <%= message %>
+  </div>
+<% end %>
+
+<h1>Report</h1>
+<% if @patients.length > 0 %>
+<table class="table table-striped" >
+  <thead>
+    <tr>
+      <th>Patients Report</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @patients.each do |patient| %>
+      <tr>
+      <% if patient.value.negative? %>
+        <td><%= "#{patient.name}: #{patient.fills} fills -$#{patient.value.abs} income" %></td>
+      <% else %>
+         <td><%= "#{patient.name}: #{patient.fills} fills $#{patient.value} income" %></td>
+      <% end %>
+     </tr>
+    <% end %>
+  </tbody>
+</table>
+<% else %>
+<p> There is no patient data to report </p>
+<% end %>
+<%= link_to "Upload Data", dashboard_file_select_path, class: "btn btn-secondary" %> | 
+<%= link_to "Delete Patients", dashboard_delete_path, class: "btn btn-secondary" %>

@@ -1,0 +1,16 @@
+<% flash.each do |type, message| %>
+  <div class="alert alert-<%= type %>">
+    <%= message %>
+  </div>
+<% end %>
+
+<h1>File Select</h1>
+
+<%= form_tag({action: :upload}, multipart: true) do %>
+  <%= label_tag :file, "Select file to upload" %>
+  <%= file_field_tag :file %>
+  <%= submit_tag "Import" %>
+<% end %>
+<br>
+<%= link_to "Patient Report", dashboard_report_path, class: "btn btn-secondary" %> | 
+<%= link_to "Delete Patients", dashboard_delete_path, class: "btn btn-secondary" %>
